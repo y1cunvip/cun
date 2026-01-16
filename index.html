@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>原味阁地址发布页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        body {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 2rem;
+        }
+        .link-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+        .link-url {
+            flex: 1;
+            padding: 0.5rem;
+            border: none;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+            color: #555;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .copy-btn {
+            padding: 0.5rem 1rem;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .copy-btn:hover {
+            background-color: #0056b3;
+        }
+        .copy-btn:active {
+            background-color: #004085;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>地址发布列表</h1>
+        <!-- 地址项：可重复添加 -->
+        <div class="link-item">
+            <input type="text" class="link-url" value="https://www.52ywei.info" readonly>
+            <button class="copy-btn" onclick="copyLink(this)">复制</button>
+        </div>
+        <div class="link-item">
+            <input type="text" class="link-url" value="https://www.52ywg.me" readonly>
+            <button class="copy-btn" onclick="copyLink(this)">复制</button>
+        </div>
+        <div class="link-item">
+            <input type="text" class="link-url" value="https://www.52ywg.info" readonly>
+            <button class="copy-btn" onclick="copyLink(this)">复制(可能需要代理)</button>
+        </div>
+    </div>
+
+    <script>
+        function copyLink(btn) {
+            const input = btn.previousElementSibling;
+            input.select();
+            document.execCommand('copy');
+            // 复制提示
+            const originalText = btn.innerText;
+            btn.innerText = "已复制";
+            setTimeout(() => {
+                btn.innerText = originalText;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
